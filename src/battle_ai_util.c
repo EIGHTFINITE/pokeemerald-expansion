@@ -645,6 +645,10 @@ bool32 IsDamageMoveUnusable(struct DamageContext *ctx)
         if (!CanUseLastResort(ctx->battlerAtk) && !IsConsideringZMove(ctx->battlerAtk, ctx->battlerDef, ctx->move))
             return TRUE;
         break;
+    case EFFECT_HIDDEN_POWER:
+        if (!CanUseHiddenPower(ctx->battlerAtk) && !IsConsideringZMove(ctx->battlerAtk, ctx->battlerDef, ctx->move))
+            return TRUE;
+        break;
     case EFFECT_LOW_KICK:
     case EFFECT_HEAT_CRASH:
         if (GetActiveGimmick(ctx->battlerDef) == GIMMICK_DYNAMAX)
@@ -5353,6 +5357,9 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
         }
 
         if (GetMoveEffect(chosenMove) == EFFECT_LAST_RESORT && !CanUseLastResort(battlerAtk))
+            return TRUE;
+
+        if (GetMoveEffect(chosenMove) == EFFECT_HIDDEN_POWER && !CanUseHiddenPower(battlerAtk))
             return TRUE;
 
         uq4_12_t effectiveness;

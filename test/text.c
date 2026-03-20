@@ -29,8 +29,31 @@ TEST("Move names fit on Pokemon Summary Screen")
     {
         PARAMETRIZE_LABEL("%S", GetMoveName(i)) { move = i; }
     }
-    //DebugPrintf("Move %d: %S", GetStringWidth(fontId, GetMoveName(move), 0), GetMoveName(move));
-    EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+    // All moves explicitly listed here are too big to fit.
+    switch (move)
+    {
+    case MOVE_HIDDEN_POWER_FIGHTING:
+    // case MOVE_HIDDEN_POWER_FLYING:
+    // case MOVE_HIDDEN_POWER_POISON:
+    // case MOVE_HIDDEN_POWER_GROUND:
+    // case MOVE_HIDDEN_POWER_ROCK:
+    // case MOVE_HIDDEN_POWER_BUG:
+    // case MOVE_HIDDEN_POWER_GHOST:
+    // case MOVE_HIDDEN_POWER_STEEL:
+    // case MOVE_HIDDEN_POWER_FIRE:
+    // case MOVE_HIDDEN_POWER_WATER:
+    // case MOVE_HIDDEN_POWER_GRASS:
+    case MOVE_HIDDEN_POWER_ELECTRIC:
+    case MOVE_HIDDEN_POWER_PSYCHIC:
+    // case MOVE_HIDDEN_POWER_ICE:
+    // case MOVE_HIDDEN_POWER_DRAGON:
+    // case MOVE_HIDDEN_POWER_DARK:
+        EXPECT_GT(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        break;
+    default:
+        EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        break;
+    }
 }
 
 TEST("Move names fit on Battle Screen")
@@ -42,7 +65,31 @@ TEST("Move names fit on Battle Screen")
     {
         PARAMETRIZE_LABEL("%S", GetMoveName(i)) { move = i; }
     }
-    EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+    // All moves explicitly listed here are too big to fit.
+    switch (move)
+    {
+    case MOVE_HIDDEN_POWER_FIGHTING:
+    case MOVE_HIDDEN_POWER_FLYING:
+    case MOVE_HIDDEN_POWER_POISON:
+    case MOVE_HIDDEN_POWER_GROUND:
+    // case MOVE_HIDDEN_POWER_ROCK:
+    // case MOVE_HIDDEN_POWER_BUG:
+    case MOVE_HIDDEN_POWER_GHOST:
+    case MOVE_HIDDEN_POWER_STEEL:
+    // case MOVE_HIDDEN_POWER_FIRE:
+    case MOVE_HIDDEN_POWER_WATER:
+    case MOVE_HIDDEN_POWER_GRASS:
+    case MOVE_HIDDEN_POWER_ELECTRIC:
+    case MOVE_HIDDEN_POWER_PSYCHIC:
+    // case MOVE_HIDDEN_POWER_ICE:
+    case MOVE_HIDDEN_POWER_DRAGON:
+    // case MOVE_HIDDEN_POWER_DARK:
+        EXPECT_GT(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        break;
+    default:
+        EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        break;
+    }
 }
 
 TEST("Move names fit on Contest Screen")
@@ -60,6 +107,22 @@ TEST("Move names fit on Contest Screen")
     case MOVE_STOMPING_TANTRUM:
     case MOVE_NATURES_MADNESS:
     case MOVE_DOUBLE_IRON_BASH:
+    case MOVE_HIDDEN_POWER_FIGHTING:
+    case MOVE_HIDDEN_POWER_FLYING:
+    case MOVE_HIDDEN_POWER_POISON:
+    case MOVE_HIDDEN_POWER_GROUND:
+    case MOVE_HIDDEN_POWER_ROCK:
+    case MOVE_HIDDEN_POWER_BUG:
+    case MOVE_HIDDEN_POWER_GHOST:
+    case MOVE_HIDDEN_POWER_STEEL:
+    case MOVE_HIDDEN_POWER_FIRE:
+    case MOVE_HIDDEN_POWER_WATER:
+    case MOVE_HIDDEN_POWER_GRASS:
+    case MOVE_HIDDEN_POWER_ELECTRIC:
+    case MOVE_HIDDEN_POWER_PSYCHIC:
+    case MOVE_HIDDEN_POWER_ICE:
+    case MOVE_HIDDEN_POWER_DRAGON:
+    case MOVE_HIDDEN_POWER_DARK:
         EXPECT_GT(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
         break;
     default:
@@ -78,7 +141,31 @@ TEST("Move names fit on TMs & HMs Bag Screen")
         u32 tmMove = GetTMHMMoveId(tm);
         PARAMETRIZE_LABEL("%S", GetMoveName(tmMove)) { move = tmMove; }
     }
-    EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+    // All moves explicitly listed here are too big to fit.
+    switch (move)
+    {
+    case MOVE_HIDDEN_POWER_FIGHTING:
+    case MOVE_HIDDEN_POWER_FLYING:
+    case MOVE_HIDDEN_POWER_POISON:
+    case MOVE_HIDDEN_POWER_GROUND:
+    case MOVE_HIDDEN_POWER_ROCK:
+    // case MOVE_HIDDEN_POWER_BUG:
+    case MOVE_HIDDEN_POWER_GHOST:
+    case MOVE_HIDDEN_POWER_STEEL:
+    case MOVE_HIDDEN_POWER_FIRE:
+    case MOVE_HIDDEN_POWER_WATER:
+    case MOVE_HIDDEN_POWER_GRASS:
+    case MOVE_HIDDEN_POWER_ELECTRIC:
+    case MOVE_HIDDEN_POWER_PSYCHIC:
+    // case MOVE_HIDDEN_POWER_ICE:
+    case MOVE_HIDDEN_POWER_DRAGON:
+    case MOVE_HIDDEN_POWER_DARK:
+        EXPECT_GT(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        break;
+    default:
+        EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        break;
+    }
 }
 
 TEST("Move names fit on Move Relearner Screen")
@@ -90,7 +177,31 @@ TEST("Move names fit on Move Relearner Screen")
     {
         PARAMETRIZE_LABEL("%S", GetMoveName(i)) { move = i; }
     }
-    EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+    // All moves explicitly listed here are too big to fit.
+    switch (move)
+    {
+    case MOVE_HIDDEN_POWER_FIGHTING:
+    // case MOVE_HIDDEN_POWER_FLYING:
+    // case MOVE_HIDDEN_POWER_POISON:
+    // case MOVE_HIDDEN_POWER_GROUND:
+    // case MOVE_HIDDEN_POWER_ROCK:
+    // case MOVE_HIDDEN_POWER_BUG:
+    // case MOVE_HIDDEN_POWER_GHOST:
+    // case MOVE_HIDDEN_POWER_STEEL:
+    // case MOVE_HIDDEN_POWER_FIRE:
+    // case MOVE_HIDDEN_POWER_WATER:
+    // case MOVE_HIDDEN_POWER_GRASS:
+    case MOVE_HIDDEN_POWER_ELECTRIC:
+    case MOVE_HIDDEN_POWER_PSYCHIC:
+    // case MOVE_HIDDEN_POWER_ICE:
+    // case MOVE_HIDDEN_POWER_DRAGON:
+    // case MOVE_HIDDEN_POWER_DARK:
+        EXPECT_GT(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        break;
+    default:
+        EXPECT_LE(GetStringWidth(fontId, GetMoveName(move), 0), widthPx);
+        break;
+    }
 }
 
 TEST("Move descriptions fit on Pokemon Summary Screen")

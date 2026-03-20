@@ -1416,6 +1416,15 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
             limitations++;
     }
 
+    if (dynamaxBypassCheck
+     && zMoveBypassCheck
+     && moveEffect == EFFECT_HIDDEN_POWER
+     && !CanUseHiddenPower(battler))
+    {
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
+            limitations++;
+    }
+
     gPotentialItemEffectBattler = battler;
     if (dynamaxBypassCheck && IsHoldEffectChoice(holdEffect) && IsMoveValid(*choicedMove) && *choicedMove != move)
     {
@@ -1562,6 +1571,11 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
                 // Last Resort
                 case EFFECT_LAST_RESORT:
                     if (!CanUseLastResort(battler) && GetConfig(B_LAST_RESORT_SELECTABLE) >= GEN_CHAMPIONS)
+                        unusableMoves |= 1u << i;
+                    break;
+                // Hidden Power
+                case EFFECT_HIDDEN_POWER:
+                    if (!CanUseHiddenPower(battler))
                         unusableMoves |= 1u << i;
                     break;
                 default:

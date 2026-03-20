@@ -1292,6 +1292,10 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         if (!CanUseLastResort(cv->battlerAtk))
             battleScript = BattleScript_ButItFailed;
         break;
+    case EFFECT_HIDDEN_POWER:
+        if (!CanUseHiddenPower(cv->battlerAtk))
+            battleScript = BattleScript_ButItFailed;
+        break;
     case EFFECT_NO_RETREAT:
         if (gBattleMons[cv->battlerAtk].volatiles.noRetreat)
             battleScript = BattleScript_ButItFailed;
