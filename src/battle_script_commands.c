@@ -4343,6 +4343,23 @@ bool32 CanUseLastResort(enum BattlerId battler)
     return moveIndex >= 2; // At least two usable moves that are either Last Resort or have been used
 }
 
+bool32 CanUseHiddenPower(enum BattlerId battler)
+{
+    u32 moveIndex;
+    u32 hiddenPowerCount = 0;
+    for (moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    {
+        enum Move move = gBattleMons[battler].moves[moveIndex];
+        // Assumes that an empty slot cannot have a non-empty slot after it
+        if (move == MOVE_NONE)
+            break;
+        // If move is one of the several Hidden Power moves sharing this effect
+        if (GetMoveEffect(move) == EFFECT_HIDDEN_POWER)
+            hiddenPowerCount++;
+    }
+    return hiddenPowerCount <= 1; // No more than one Hidden Power move learned
+}
+
 static void RemoveAllWeather(void)
 {
     gBattleStruct->weatherDuration = 0;
