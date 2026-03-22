@@ -252,6 +252,7 @@
     F(B_SANDSTORM_SOLAR_BEAM,      standstormSolarBeam,     (u32, GEN_COUNT - 1)) \
     F(B_MULTI_BATTLE_WHITEOUT,     multiBattleWhiteout,     (u32, GEN_COUNT - 1)) \
     F(B_FAINTING_KEEPS_FORM,       faintingKeepsForm,       (u32, GEN_COUNT - 1)) \
+    F(B_SLEEP_CLAUSE,              sleepClause,             (u32, TRUE)) \
 
 
 #define POKEMON_CONFIG_DEFINITIONS(F) \
