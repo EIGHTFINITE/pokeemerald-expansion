@@ -10099,11 +10099,7 @@ bool32 IsSleepClauseActiveForSide(enum BattleSide battlerSide)
 
 bool32 IsSleepClauseEnabled(void)
 {
-    if (B_SLEEP_CLAUSE)
-        return TRUE;
-    if (FlagGet(B_FLAG_SLEEP_CLAUSE))
-        return TRUE;
-    return FALSE;
+    return FlagGet(B_FLAG_SLEEP_CLAUSE);
 }
 
 bool32 PlayerAndPartnerSharePartyMenu(void)
