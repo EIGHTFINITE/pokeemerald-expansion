@@ -52,7 +52,7 @@
 
 
 // Bring X Pick Y Comestic Configurations
-#define BXPY_SKIN                                       GEN_3             // This changes the graphical skin that the BXPY menu uses. The currently only valid values are GEN_3 or GEN_CHAMPIONS. If an invalid value is used, the game will fall back to GEN_3.
+#define BXPY_SKIN                                       GEN_CHAMPIONS     // This changes the graphical skin that the BXPY menu uses. The currently only valid values are GEN_3 or GEN_CHAMPIONS. If an invalid value is used, the game will fall back to GEN_3.
 #define BXPY_SCROLLING_BACKGROUND                       TRUE              // When TRUE, the background on the BXPY menu will scroll. This config only has an effect when BXPY_SKIN == GEN_CHAMPIONS.
 #define MUS_BXPY_BACKGROUND                             MUS_B_DOME_LOBBY
 #define SE_BXPY_GENERIC                                 SE_SELECT

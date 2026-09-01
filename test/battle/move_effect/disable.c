@@ -62,7 +62,7 @@ SINGLE_BATTLE_TEST("Disable prevents the target from using the last move used (G
 
 SINGLE_BATTLE_TEST("Disable fails if one of the target's moves is already disabled")
 {
-    u32 config = GEN_LATEST;
+    u32 config;
 
     PARAMETRIZE { config = GEN_1; }
     PARAMETRIZE { config = GEN_2; }
@@ -384,7 +384,7 @@ SINGLE_BATTLE_TEST("Disable lasts 4 turns (Gen 5+)")
 
 SINGLE_BATTLE_TEST("Disable's timer only counts down when trying to use a move (Gen 1-2)")
 {
-    u32 config = GEN_LATEST;
+    u32 config;
     enum Move move = MOVE_NONE;
 
     PARAMETRIZE { config = GEN_1; move = MOVE_SCRATCH;      }

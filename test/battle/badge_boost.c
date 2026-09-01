@@ -6,7 +6,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_ATTACK boost Attack", s16 dmg)
 {
     u32 badge = 0;
     u32 genConfig = 0;
-    for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+    for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
     {
         PARAMETRIZE { badge = FALSE; genConfig = gen; }
         PARAMETRIZE { badge = TRUE; genConfig = gen; }
@@ -24,7 +24,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_ATTACK boost Attack", s16 dmg)
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].dmg);
     } FINALLY {
-        for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+        for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
         {
             if (gen <= GEN_3)
                 EXPECT_GT(results[2 * gen + 1].dmg, results[2 * gen].dmg);
@@ -38,7 +38,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_SPATK boost Special Attack", s
 {
     u32 badge = 0;
     u32 genConfig = 0;
-    for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+    for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
     {
         PARAMETRIZE { badge = FALSE; genConfig = gen; }
         PARAMETRIZE { badge = TRUE; genConfig = gen; }
@@ -56,7 +56,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_SPATK boost Special Attack", s
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].dmg);
     } FINALLY {
-        for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+        for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
         {
             if (gen <= GEN_3)
                 EXPECT_GT(results[2 * gen + 1].dmg, results[2 * gen].dmg);
@@ -70,7 +70,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_DEFENSE boost Defense", s16 dm
 {
     u32 badge = 0;
     u32 genConfig = 0;
-    for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+    for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
     {
         PARAMETRIZE { badge = FALSE; genConfig = gen; }
         PARAMETRIZE { badge = TRUE; genConfig = gen; }
@@ -89,7 +89,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_DEFENSE boost Defense", s16 dm
     } SCENE {
         HP_BAR(player, captureDamage: &results[i].dmg);
     } FINALLY {
-        for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+        for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
         {
             if (gen <= GEN_3)
                 EXPECT_LT(results[2 * gen + 1].dmg, results[2 * gen].dmg);
@@ -103,7 +103,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_SPDEF boost Special Defense", 
 {
     u32 badge = 0;
     u32 genConfig = 0;
-    for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+    for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
     {
         PARAMETRIZE { badge = FALSE; genConfig = gen; }
         PARAMETRIZE { badge = TRUE; genConfig = gen; }
@@ -122,7 +122,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_SPDEF boost Special Defense", 
     } SCENE {
         HP_BAR(player, captureDamage: &results[i].dmg);
     } FINALLY {
-        for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+        for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
         {
             if (gen <= GEN_3)
                 EXPECT_LT(results[2 * gen + 1].dmg, results[2 * gen].dmg);
@@ -136,7 +136,7 @@ WILD_BATTLE_TEST("Badge boost: B_FLAG_BADGE_BOOST_SPEED boost Speed", s16 dmg)
 {
     u32 badge = 0;
     u32 genConfig = 0;
-    for (u32 gen = GEN_1; gen <= GEN_LATEST; gen++)
+    for (u32 gen = GEN_1; gen < GEN_COUNT; gen++)
     {
         PARAMETRIZE { badge = FALSE; genConfig = gen; }
         PARAMETRIZE { badge = TRUE; genConfig = gen; }

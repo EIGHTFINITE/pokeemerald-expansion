@@ -126,7 +126,7 @@ WILD_BATTLE_TEST("Transformed Pokemon gives the experience points of the copied 
     u32 gen = 0;
     s32 gainedExp;
 
-    for (u32 j = GEN_1; j <= GEN_LATEST; j++)
+    for (u32 j = GEN_1; j < GEN_COUNT; j++)
     {
         if (j == GEN_3 || j == GEN_4)
         {

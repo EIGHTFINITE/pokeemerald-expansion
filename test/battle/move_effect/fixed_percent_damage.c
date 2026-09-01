@@ -58,11 +58,13 @@ SINGLE_BATTLE_TEST("Super Fang is unaffected by type immunities (Gen 1)")
 
 SINGLE_BATTLE_TEST("Super Fang doesn't hit Ghost-type Pokémon (Gen 2+)")
 {
-    u32 genConfig;
+    u32 genConfig = 0;
 
-    PARAMETRIZE { genConfig = GEN_2; }
-    PARAMETRIZE { genConfig = GEN_5; }
-    PARAMETRIZE { genConfig = GEN_LATEST; }
+    for (u32 j = GEN_2; j < GEN_COUNT; j++)
+    {
+        PARAMETRIZE { genConfig = j; }
+    }
+
     GIVEN {
         WITH_CONFIG(B_FIXED_DMG_IGNORES_TYPE, genConfig);
         ASSUME(GetMoveType(MOVE_SUPER_FANG) == TYPE_NORMAL);

@@ -66,7 +66,7 @@ def extract_tm_litteracy_config() -> bool:
         cfg_defined = TM_LITERACY_PAT.search(cfg_pokemon)
         if cfg_defined:
             cfg_val = cfg_defined.group("cfg_val")
-            if ((cfg_val == "LATEST") or (int(cfg_val) > 6)):
+            if ((cfg_val == "CHAMPIONS") or (int(cfg_val) > 6)):
                 config = True
     return config
 

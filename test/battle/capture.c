@@ -147,7 +147,7 @@ WILD_BATTLE_TEST("Capture: Tranformed Pokemon get the catch rate of the copied s
 
     const u32 DittoOdds = 11;
     const u32 CleffaOdds = 50;
-    for (u32 j = GEN_1; j <= GEN_LATEST; j++)
+    for (u32 j = GEN_1; j < GEN_COUNT; j++)
     {
         if (j == GEN_3 || j == GEN_4)
         {
