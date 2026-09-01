@@ -436,7 +436,7 @@ AI_SINGLE_BATTLE_TEST("First Impression is not chosen if it's blocked by certain
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_FIRST_IMPRESSION) == EFFECT_FIRST_TURN_ONLY);
-        ASSUME(GetMovePower(MOVE_FIRST_IMPRESSION) == 90);
+        ASSUME(GetMovePower(MOVE_FIRST_IMPRESSION) > 80);
         ASSUME(GetMovePower(MOVE_LUNGE) == 80);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT | AI_FLAG_OMNISCIENT);
         PLAYER(species) { Ability(ability); }
@@ -594,6 +594,7 @@ AI_SINGLE_BATTLE_TEST("AI avoids contact moves against rocky helmet")
 
 AI_SINGLE_BATTLE_TEST("AI uses a guaranteed KO move instead of the move with the highest expected damage")
 {
+    bool32 isChampionsOnwards = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS;
     u32 flags;
 
     PARAMETRIZE { flags = AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY; }
@@ -601,19 +602,33 @@ AI_SINGLE_BATTLE_TEST("AI uses a guaranteed KO move instead of the move with the
 
     GIVEN {
         ASSUME(GetMoveCriticalHitStage(MOVE_SLASH) == 1);
-        ASSUME(GetMovePower(MOVE_SLASH) == 70);
-        ASSUME(GetMovePower(MOVE_STRENGTH) == 80);
-        ASSUME(GetMoveType(MOVE_SLASH) == GetMoveType(MOVE_STRENGTH));
-        ASSUME(GetMoveCategory(MOVE_SLASH) == GetMoveCategory(MOVE_STRENGTH));
+        if (isChampionsOnwards) {
+            ASSUME(GetMovePower(MOVE_SLASH) == 80);
+            ASSUME(GetMovePower(MOVE_BODY_SLAM) == 85);
+            ASSUME(GetMoveType(MOVE_SLASH) == GetMoveType(MOVE_BODY_SLAM));
+            ASSUME(GetMoveCategory(MOVE_SLASH) == GetMoveCategory(MOVE_BODY_SLAM));
+        } else {
+            ASSUME(GetMovePower(MOVE_SLASH) == 70);
+            ASSUME(GetMovePower(MOVE_STRENGTH) == 80);
+            ASSUME(GetMoveType(MOVE_SLASH) == GetMoveType(MOVE_STRENGTH));
+            ASSUME(GetMoveCategory(MOVE_SLASH) == GetMoveCategory(MOVE_STRENGTH));
+        }
         AI_FLAGS(flags);
-        PLAYER(SPECIES_WOBBUFFET) { HP(225); }
-        OPPONENT(SPECIES_ABSOL) { Ability(ABILITY_SUPER_LUCK); Moves(MOVE_SLASH, MOVE_STRENGTH); }
+        if (isChampionsOnwards) {
+            PLAYER(SPECIES_WOBBUFFET) { HP(270); }
+            OPPONENT(SPECIES_ABSOL) { Ability(ABILITY_SUPER_LUCK); Moves(MOVE_SLASH, MOVE_BODY_SLAM); }
+        } else {
+            PLAYER(SPECIES_WOBBUFFET) { HP(225); }
+            OPPONENT(SPECIES_ABSOL) { Ability(ABILITY_SUPER_LUCK); Moves(MOVE_SLASH, MOVE_STRENGTH); }
+        }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_SLASH); }
-        if (flags & AI_FLAG_TRY_TO_FAINT)
-            TURN { EXPECT_MOVE(opponent, MOVE_STRENGTH); }
-        else
+        if (!(flags & AI_FLAG_TRY_TO_FAINT))
             TURN { EXPECT_MOVE(opponent, MOVE_SLASH); }
+        else if(isChampionsOnwards)
+            TURN { EXPECT_MOVE(opponent, MOVE_BODY_SLAM); }
+        else
+            TURN { EXPECT_MOVE(opponent, MOVE_STRENGTH); }
     } SCENE {
         if (flags & AI_FLAG_TRY_TO_FAINT)
             MESSAGE("Wobbuffet fainted!");
