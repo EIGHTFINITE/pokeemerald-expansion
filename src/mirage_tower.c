@@ -98,6 +98,11 @@ static const struct SpriteSheet sCeilingCrumbleSpriteSheets[] =
     {}
 };
 
+static const struct SpritePalette sSpritePalette_MirageTowerCrumbles = {
+    .data = sMirageTowerCrumbles_Palette,
+    .tag = TAG_CEILING_CRUMBLE,
+};
+
 static const struct MetatileCoords sInvisibleMirageTowerMetatiles[] =
 {
     {18, 53, METATILE_Mauville_DeepSand_Center},
@@ -205,7 +210,7 @@ static const struct OamData sOamData_CeilingCrumbleSmall =
 static const struct SpriteTemplate sSpriteTemplate_CeilingCrumbleSmall =
 {
     .tileTag = TAG_CEILING_CRUMBLE,
-    .paletteTag = TAG_NONE,
+    .paletteTag = TAG_CEILING_CRUMBLE,
     .oam = &sOamData_CeilingCrumbleSmall,
     .anims = sAnims_CeilingCrumbleSmall,
     .images = NULL,
@@ -244,7 +249,7 @@ static const struct OamData sOamData_CeilingCrumbleLarge =
 static const struct SpriteTemplate sSpriteTemplate_CeilingCrumbleLarge =
 {
     .tileTag = TAG_CEILING_CRUMBLE,
-    .paletteTag = TAG_NONE,
+    .paletteTag = TAG_CEILING_CRUMBLE,
     .oam = &sOamData_CeilingCrumbleLarge,
     .anims = sAnims_CeilingCrumbleLarge,
     .images = NULL,
@@ -452,22 +457,18 @@ static void CreateCeilingCrumbleSprites(void)
 {
     u8 i;
     u8 spriteId;
+    u8 paletteNum = LoadSpritePalette(&sSpritePalette_MirageTowerCrumbles);
 
     for (i = 0; i < ARRAY_COUNT(sCeilingCrumblePositions); i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_CeilingCrumbleLarge, sCeilingCrumblePositions[i][0] + 120, sCeilingCrumblePositions[i][1], 8);
         gSprites[spriteId].oam.priority = 0;
-        // These sprites use color index 11 from the player's sprite palette. This probably wasn't intentional.
-        // The palettes for Brendan and May have different shades of green at this index, so the color of these sprites changes
-        // depending on the player's gender (and neither shade of green particularly fits a crumbling yellow/brown ceiling).
-        gSprites[spriteId].oam.paletteNum = PALSLOT_PLAYER;
         gSprites[spriteId].sIndex = i;
     }
     for (i = 0; i < ARRAY_COUNT(sCeilingCrumblePositions); i++)
     {
         spriteId = CreateSprite(&sSpriteTemplate_CeilingCrumbleSmall, sCeilingCrumblePositions[i][0] + 115, sCeilingCrumblePositions[i][1] - 3, 8);
         gSprites[spriteId].oam.priority = 0;
-        gSprites[spriteId].oam.paletteNum = PALSLOT_PLAYER;
         gSprites[spriteId].sIndex = i;
     }
 }
