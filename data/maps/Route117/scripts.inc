@@ -35,6 +35,7 @@ Route117_EventScript_ShowDaycareMon1:
 	call_if_eq VAR_RESULT, PARENTS_MED_COMPATIBILITY, Route117_EventScript_DaycareMonMedCompatibility
 	@ 70:
 	call_if_eq VAR_RESULT, PARENTS_MAX_COMPATIBILITY, Route117_EventScript_DaycareMonMaxCompatibility
+	setflag FLAG_TEMP_3 @ hide pikachu (OW limits)
 	clearflag FLAG_TEMP_2
 Route117_EventScript_ShowDaycareMon0:
 	clearflag FLAG_TEMP_1
