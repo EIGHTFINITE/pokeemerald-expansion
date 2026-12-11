@@ -372,6 +372,10 @@
 #define LOCALID_BERRY_BLENDER_PLAYER_END   240 // This will use 5 (MAX_RFU_PLAYERS) IDs ending at 240, i.e. 236-240
 #define LOCALID_FOLLOWING_POKEMON          254
 #define LOCALID_PLAYER                     255
+// Special object event local ids
+// Used for link player OWs in CreateLinkPlayerSprite.
+// localIds >= this are never removed outside of view
+#define OBJ_EVENT_ID_DYNAMIC_BASE 0xF0
 
 // Aliases for old names. "object event id" normally refers to an index into gObjectEvents, which these are not.
 #define OBJ_EVENT_ID_CAMERA LOCALID_CAMERA

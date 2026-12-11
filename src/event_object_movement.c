@@ -2533,10 +2533,13 @@ void RemoveObjectEventsOutsideView(void)
         {
             struct ObjectEvent *objectEvent = &gObjectEvents[i];
 
-            // Followers should not go OOB, or their sprites may be freed early during a cross-map scripting event,
-            // such as Wally's Ralts catch sequence
-            if (objectEvent->active && !objectEvent->isPlayer && objectEvent->localId != OBJ_EVENT_ID_FOLLOWER)
+            // Dynamic objects (link players, followers, etc) must never go OOB
+            if (objectEvent->active
+                && !objectEvent->isPlayer
+                && objectEvent->localId < OBJ_EVENT_ID_DYNAMIC_BASE
+            ) {
                 RemoveObjectEventIfOutsideView(objectEvent);
+            }
         }
     }
 }
