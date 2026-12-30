@@ -4,7 +4,7 @@ You're probably looking for:
 
 https://github.com/EIGHTFINITE/pokeemerald-expansion/tree/master  
 https://github.com/EIGHTFINITE/pokeemerald-expansion/blob/master/INSTALL.md  
-https://github.com/EIGHTFINITE/pokeemerald-expansion/blob/master/CHANGELOG.md
+https://github.com/EIGHTFINITE/pokeemerald-expansion/commits/master/docs/changelogs
 
 Or if you want to start coding:
 
