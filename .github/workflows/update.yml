@@ -41,7 +41,8 @@ jobs:
         git remote add merrp https://github.com/aarant/pokeemerald.git
         git remote add team_aqua https://github.com/TeamAquasHideout/pokeemerald.git
         git remote add Gudf https://github.com/Gudf/pokeemerald.git
-        git fetch -f --all -t
+        git fetch -f RHH 'refs/tags/*:refs/tags/*'
+        git fetch -f --all -n
         git for-each-ref --shell --format='git branch -rd %(refname:lstrip=2)' --exclude=refs/remotes/RHH/master --exclude=refs/remotes/RHH/upcoming refs/remotes/RHH/ | bash --noprofile --norc -e -o pipefail
         git for-each-ref --shell --format='git branch -rd %(refname:lstrip=2)' --exclude=refs/remotes/RHH_shadows/shadow refs/remotes/RHH_shadows/ | bash --noprofile --norc -e -o pipefail
         git for-each-ref --shell --format='git branch -rd %(refname:lstrip=2)' --exclude=refs/remotes/pret/master refs/remotes/pret/ | bash --noprofile --norc -e -o pipefail
